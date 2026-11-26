@@ -69,7 +69,7 @@ each verdict (quarantine the flagged ones, watch the borderline ones).
 
 ## Tests and CI
 ```bash
-python -m pytest tests/ -q   # 27 unit tests for features, scoring + training
+python -m pytest tests/ -q   # 35 unit tests for features, scoring, training + data generation
 ```
 Every push runs the same suite on GitHub Actions (`.github/workflows/ci.yml`).
 
