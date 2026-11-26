@@ -41,6 +41,7 @@ mildly unstable), which is exactly where a human would struggle too.
 ├── tests/                 # pytest unit tests for features + scoring
 ├── examples/
 │   └── score_walkthrough.py  # score a hand-built 3-test suite end to end
+├── Makefile            # setup/test/generate/train/score/demo shortcuts
 ├── requirements.txt
 └── README.md
 ```
@@ -72,6 +73,16 @@ each verdict (quarantine the flagged ones, watch the borderline ones).
 python -m pytest tests/ -q   # 35 unit tests for features, scoring, training + data generation
 ```
 Every push runs the same suite on GitHub Actions (`.github/workflows/ci.yml`).
+
+## Make shortcuts
+```bash
+make setup     # install dependencies
+make test      # run the 35 unit tests
+make generate  # create the synthetic data
+make train     # train + save the model
+make score     # rank tests by P(flaky)
+make demo      # score a hand-built 3-test suite end to end
+```
 
 ## Design decisions
 - **Why these features:** I chose features a QA engineer would actually look at
